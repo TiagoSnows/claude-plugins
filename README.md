@@ -62,7 +62,7 @@ Plugin enxuto, só para Claude Code, com três skills e nada do arsenal do
 | Skill | Função |
 |---|---|
 | `tiago:sessao-mestre` | Coordena trabalho amplo a partir de uma sessão mestre no app desktop, abrindo subsessões. Atalho: `/tiago:sm` |
-| `tiago:oraculo` | TDD com oráculo independente: o agente `tiago:test-oracle` escreve os testes, o usuário aprova e os hooks do plugin travam os testes até o check ficar verde |
+| `tiago:oraculo` | TDD com oráculo independente, só quando você digita `/tiago:oraculo`: o agente `tiago:test-oracle` escreve os testes, o usuário aprova, a skill trava os testes e o check roda uma vez, no fim. Fora do comando nenhum hook roda |
 | `tiago:flow-manager` | Gera ou refaz arte no Google Flow pelo Chrome do usuário, com quadro de aprovação |
 
 ```text
@@ -72,15 +72,14 @@ Plugin enxuto, só para Claude Code, com três skills e nada do arsenal do
 
 Dependências:
 
-- `oraculo`: Node.js no `PATH`. Os hooks rodam `node` com `${CLAUDE_PLUGIN_ROOT}`.
+- `oraculo`: Node.js no `PATH`. Os hooks da skill rodam `node` com `${CLAUDE_PLUGIN_ROOT}` e só são registrados quando você digita `/tiago:oraculo`.
 - `flow-manager`: Chrome com a extensão de navegador conectada e logado no
   Google Flow, mais Python com Pillow, numpy e scipy. O ffmpeg só é necessário para vídeo.
 - `sessao-mestre`: app desktop com subsessões disponíveis. Sem elas, a skill
   avisa e segue com subagentes.
 
 Não instale este plugin numa máquina que já tenha cópias soltas dessas skills
-em `~/.claude/skills` e os hooks do oráculo no `settings.json`. As skills
-apareceriam duplicadas e os hooks rodariam duas vezes. A `flow-manager`
+em `~/.claude/skills`. As skills apareceriam duplicadas. A `flow-manager`
 também vem no `pbes`. Instale um dos dois plugins, não ambos.
 
 ## Componentes
